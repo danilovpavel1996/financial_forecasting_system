@@ -1,0 +1,9 @@
+# MT5 history for demo login 585060, fetched from MetaApi.
+# Regenerate with scripts/fetch_mt5_history.py — do not edit by hand.
+open_time,symbol,side,volume,open_price,close_time,close_price,profit,note
+2026-11-27 19:05:17,audjpy,buy,0.01,106.023,,,,still_open;swap=0.00;commission=-0.02
+2026-11-27 19:05:17,eurusd,sell,0.01,1.09337,,,,still_open;swap=0.00;commission=-0.02
+2026-11-27 19:05:18,gbpusd,sell,0.01,1.30938,,,,still_open;swap=0.00;commission=-0.02
+2026-11-27 19:05:21,nzdusd,sell,0.01,0.54628,,,,still_open;swap=0.00;commission=-0.02
+2026-11-27 19:05:23,usdcad,buy,0.01,1.42477,,,,still_open;swap=0.00;commission=-0.02
+2026-11-27 19:05:26,usdchf,buy,0.01,0.8363,,,,still_open;swap=0.00;commission=-0.02
