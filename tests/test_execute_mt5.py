@@ -104,3 +104,63 @@ def test_guard_offsize_volume():
 def test_guard_clean_account_passes():
     positions = [_pos("EURUSD", "buy"), _pos("USDCHF", "sell")]
     assert guard_violations(_signal(), TODAY, positions, False) == []
+
+
+# ---------------------------------------------------------------------------
+# Undeploy: the MetaApi terminal bills by the hour while deployed, so every
+# exit path must stop it. Two real failures on 2026-11-27 motivate these:
+# a broker-connect timeout aborted the run with the terminal left deployed,
+# and the successful run's undeploy did not stick because the RPC connection
+# was never closed first.
+# ---------------------------------------------------------------------------
+import asyncio
+
+from scripts.execute_mt5 import _undeploy
+
+
+class _FakeConn:
+    def __init__(self, raises=False):
+        self.closed, self._raises = False, raises
+
+    async def close(self):
+        if self._raises:
+            raise RuntimeError("websocket already gone")
+        self.closed = True
+
+
+class _FakeAccount:
+    def __init__(self, raises=False):
+        self.undeployed, self._raises = False, raises
+
+    async def undeploy(self):
+        if self._raises:
+            raise RuntimeError("provisioning api 503")
+        self.undeployed = True
+
+
+def test_undeploy_closes_connection_before_undeploying():
+    acct, conn = _FakeAccount(), _FakeConn()
+    asyncio.run(_undeploy(acct, conn))
+    assert conn.closed, "RPC connection must be closed or undeploy won't stick"
+    assert acct.undeployed
+
+
+def test_undeploy_works_without_a_connection():
+    # The connect-timeout path has no connection to close, but still must
+    # stop the billing.
+    acct = _FakeAccount()
+    asyncio.run(_undeploy(acct))
+    assert acct.undeployed
+
+
+def test_undeploy_still_attempted_when_close_fails():
+    acct, conn = _FakeAccount(), _FakeConn(raises=True)
+    asyncio.run(_undeploy(acct, conn))
+    assert acct.undeployed, "a dead socket must not block the undeploy"
+
+
+def test_undeploy_failure_is_reported_not_raised(capsys):
+    # Raising here would mask the original error that got us onto this path.
+    acct = _FakeAccount(raises=True)
+    asyncio.run(_undeploy(acct))
+    assert "still be deployed and billing" in capsys.readouterr().out

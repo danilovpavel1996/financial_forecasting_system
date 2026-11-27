@@ -99,10 +99,17 @@ async def run(args: argparse.Namespace) -> None:
     if account.state != "DEPLOYED":
         print("  Deploying account…")
         await account.deploy()
-    await account.wait_connected()
-    connection = account.get_rpc_connection()
-    await connection.connect()
-    await connection.wait_synchronized()
+    try:
+        await account.wait_connected()
+        connection = account.get_rpc_connection()
+        await connection.connect()
+        await connection.wait_synchronized()
+    except Exception as exc:
+        # A terminal that cannot reach the broker is useless AND billable, so
+        # never leave it deployed on the way out. See execute_mt5._undeploy.
+        print(f"\n⛔ Could not reach the broker: {exc}. History not refreshed.")
+        await _undeploy(account)
+        raise SystemExit(2)
 
     end = datetime.datetime.now() + datetime.timedelta(days=1)
     res = await connection.get_deals_by_time_range(ACCOUNT_START, end)
@@ -150,7 +157,26 @@ async def run(args: argparse.Namespace) -> None:
     if args.undeploy:
         print("  Undeploying account (stops MetaApi hourly billing; "
               "positions stay open at the broker)…")
+        await _undeploy(account, connection)
+
+
+async def _undeploy(account, connection=None) -> None:
+    """Close the RPC subscription first, then undeploy — see execute_mt5.
+
+    MetaApi does not honour an undeploy while a connection is still
+    subscribed, which left the terminal deployed and billing from
+    2026-11-27 15:00 UTC until it was undeployed by hand.
+    """
+    if connection is not None:
+        try:
+            await connection.close()
+        except Exception as exc:
+            print(f"  (could not close RPC connection: {exc})")
+    try:
         await account.undeploy()
+    except Exception as exc:
+        print(f"  WARNING: undeploy failed ({exc}) — the MetaApi terminal may "
+              "still be deployed and billing. Check app.metaapi.cloud.")
 
 
 def main() -> None:

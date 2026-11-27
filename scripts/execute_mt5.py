@@ -189,10 +189,24 @@ async def run(args: argparse.Namespace) -> None:
         print("  Deploying account…")
         await account.deploy()
     print("  Waiting for broker connection…")
-    await account.wait_connected()
-    connection = account.get_rpc_connection()
-    await connection.connect()
-    await connection.wait_synchronized()
+    try:
+        await account.wait_connected()
+        connection = account.get_rpc_connection()
+        await connection.connect()
+        await connection.wait_synchronized()
+    except Exception as exc:
+        # The Fusion demo server refuses connections intermittently (seen
+        # 2026-11-27: the 15:00 UTC run timed out here, the 19:00 retry
+        # connected and traded normally). Nothing has been ordered yet, so
+        # there is no half-finished state to inspect — and leaving the
+        # terminal deployed bills by the hour until next Friday, which is
+        # exactly what happened that day: four deployed hours for nothing.
+        msg = (f"MT5 executor could not reach the broker: {exc}. No orders "
+               "were sent; the second Friday run will try again.")
+        print(f"\n⛔ {msg}")
+        notify(msg)
+        await _undeploy(account)
+        sys.exit(2)
 
     positions = await connection.get_positions()
     actual    = actual_book(positions)
@@ -216,7 +230,7 @@ async def run(args: argparse.Namespace) -> None:
             f"MT5 dry run {signal['date']}: would close {closes or 'nothing'}, "
             f"open {[f'{side} {s}' for s, side in opens] or 'nothing'}."
         )
-        await _maybe_undeploy(account, args)
+        await _maybe_undeploy(account, args, connection)
         return
 
     pos_by_symbol = {p["symbol"]: p for p in positions}
@@ -263,14 +277,35 @@ async def run(args: argparse.Namespace) -> None:
     print(f"  Receipt → {rp.relative_to(ROOT)}")
     # On success only — after a partial failure we keep the terminal deployed
     # so a human can inspect/fix via API without waiting for a redeploy.
-    await _maybe_undeploy(account, args)
+    await _maybe_undeploy(account, args, connection)
 
 
-async def _maybe_undeploy(account, args) -> None:
+async def _undeploy(account, connection=None) -> None:
+    """Stop the hourly billing, whatever else went wrong.
+
+    The RPC connection must be closed first: MetaApi keeps (and re-deploys)
+    an account that still holds a live subscription, so an undeploy issued
+    while connected silently does not stick. On 2026-11-27 the successful
+    19:00 run called undeploy and the terminal was still DEPLOYED 50 minutes
+    later; the same REST call with nothing connected took effect at once.
+    """
+    if connection is not None:
+        try:
+            await connection.close()
+        except Exception as exc:
+            print(f"  (could not close RPC connection: {exc})")
+    try:
+        await account.undeploy()
+    except Exception as exc:
+        print(f"  WARNING: undeploy failed ({exc}) — the MetaApi terminal may "
+              "still be deployed and billing. Check app.metaapi.cloud.")
+
+
+async def _maybe_undeploy(account, args, connection=None) -> None:
     if args.undeploy:
         print("  Undeploying MetaApi terminal (stops hourly billing; "
               "positions stay open at the broker)…")
-        await account.undeploy()
+        await _undeploy(account, connection)
 
 
 def _write_receipt(path: Path, signal: dict, actual_before: dict,
