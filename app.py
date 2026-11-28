@@ -39,6 +39,11 @@ from src.live.report import (  # noqa: E402
     project_wallet,
 )
 
+# Generous on purpose — see the refresh button below. Must exceed
+# scripts/execute_mt5.CONNECT_TIMEOUT_S (900s) so the script can fail
+# and clean up after itself rather than being killed mid-connect.
+LIVE_REFRESH_TIMEOUT_S = 1080
+
 ROOT = Path(__file__).resolve().parent
 
 # Diverging pair, validated against BOTH the light and dark chart surfaces:
@@ -158,16 +163,38 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
     if st.button("↻ Refresh live account", width="stretch"):
-        with st.spinner("Asking the broker…"):
-            r = subprocess.run(
-                [sys.executable, "scripts/fetch_mt5_history.py", "--undeploy"],
-                cwd=ROOT, capture_output=True, text=True, timeout=600)
-        if r.returncode == 0:
-            st.cache_data.clear()
-            st.rerun()
-        else:
-            st.error("Fetch failed.")
-            st.code((r.stderr or r.stdout)[-1200:])
+        # Must outlast the script's own broker-connect wait: a cold terminal
+        # needs well over ten minutes to deploy and log in, and killing the
+        # subprocess early is worse than waiting — a killed process never
+        # reaches its own undeploy, leaving the terminal billing by the hour.
+        with st.spinner("Waking the broker terminal — this takes several "
+                        "minutes from cold…"):
+            try:
+                r = subprocess.run(
+                    [sys.executable, "scripts/fetch_mt5_history.py",
+                     "--undeploy"],
+                    cwd=ROOT, capture_output=True, text=True,
+                    timeout=LIVE_REFRESH_TIMEOUT_S)
+            except subprocess.TimeoutExpired:
+                subprocess.run([sys.executable,
+                                "scripts/undeploy_terminal.py"],
+                               cwd=ROOT, capture_output=True, text=True,
+                               timeout=120)
+                st.error(
+                    "The broker did not answer in "
+                    f"{LIVE_REFRESH_TIMEOUT_S // 60} minutes, so the refresh "
+                    "was abandoned and the terminal shut down again. The "
+                    "figures below are still the ones from the last Friday "
+                    "run. Outside market hours this is expected."
+                )
+                r = None
+        if r is not None:
+            if r.returncode == 0:
+                st.cache_data.clear()
+                st.rerun()
+            else:
+                st.error("Fetch failed.")
+                st.code((r.stderr or r.stdout)[-1200:])
     st.caption(
         "Both buttons are optional — the Friday run already refreshes "
         "everything. Use them only to see numbers from right now."
