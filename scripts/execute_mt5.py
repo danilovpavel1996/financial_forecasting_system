@@ -54,6 +54,15 @@ UNIVERSE = {
 
 # ── Pure planning logic (unit-tested in tests/test_execute_mt5.py) ────────────
 
+# A cold cloud-g2 terminal takes well over the SDK's 300s default to deploy
+# and log in to the Fusion demo server. Measured 2026-11-27 after the 15:00
+# UTC run aborted in wait_connected(): a cold deploy was still DISCONNECTED
+# at t+398s and only reached CONNECTED later. The 19:00 retry only succeeded
+# because the failed 15:00 attempt had left the terminal warm for four hours
+# — which is not a mechanism to rely on now that we undeploy on failure.
+CONNECT_TIMEOUT_S = 900
+
+
 def target_book(signal: dict) -> dict[str, str]:
     """{symbol: 'buy'|'sell'} for the signal's LONG/SHORT entries."""
     book = {}
@@ -190,10 +199,10 @@ async def run(args: argparse.Namespace) -> None:
         await account.deploy()
     print("  Waiting for broker connection…")
     try:
-        await account.wait_connected()
+        await account.wait_connected(CONNECT_TIMEOUT_S)
         connection = account.get_rpc_connection()
         await connection.connect()
-        await connection.wait_synchronized()
+        await connection.wait_synchronized(CONNECT_TIMEOUT_S)
     except Exception as exc:
         # The Fusion demo server refuses connections intermittently (seen
         # 2026-11-27: the 15:00 UTC run timed out here, the 19:00 retry

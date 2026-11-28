@@ -32,6 +32,15 @@ SNAPSHOT = ROOT / "data" / "live" / "account_snapshot.json"
 ACCOUNT_START = datetime.datetime(2026, 6, 1)
 
 
+# A cold cloud-g2 terminal takes well over the SDK's 300s default to deploy
+# and log in to the Fusion demo server. Measured 2026-11-27 after the 15:00
+# UTC run aborted in wait_connected(): a cold deploy was still DISCONNECTED
+# at t+398s and only reached CONNECTED later. The 19:00 retry only succeeded
+# because the failed 15:00 attempt had left the terminal warm for four hours
+# — which is not a mechanism to rely on now that we undeploy on failure.
+CONNECT_TIMEOUT_S = 900
+
+
 def deals_to_trades(deals: list[dict]) -> list[dict]:
     """Pair DEAL_ENTRY_IN / DEAL_ENTRY_OUT deals into closed/open trades."""
     by_pos: dict[str, dict] = {}
@@ -100,10 +109,10 @@ async def run(args: argparse.Namespace) -> None:
         print("  Deploying account…")
         await account.deploy()
     try:
-        await account.wait_connected()
+        await account.wait_connected(CONNECT_TIMEOUT_S)
         connection = account.get_rpc_connection()
         await connection.connect()
-        await connection.wait_synchronized()
+        await connection.wait_synchronized(CONNECT_TIMEOUT_S)
     except Exception as exc:
         # A terminal that cannot reach the broker is useless AND billable, so
         # never leave it deployed on the way out. See execute_mt5._undeploy.
