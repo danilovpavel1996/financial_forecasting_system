@@ -188,7 +188,42 @@ async def _undeploy(account, connection=None) -> None:
               "still be deployed and billing. Check app.metaapi.cloud.")
 
 
+def _install_signal_cleanup() -> None:
+    """Undeploy the terminal even when we are killed rather than failing.
+
+    This script is run as a subprocess by the dashboard, so it dies whenever
+    its parent does — a closed terminal pane, a stopped Streamlit, an
+    impatient Ctrl-C. A killed process never reaches its own `finally`, and
+    on 2026-11-28 that orphaned a DEPLOYED terminal twice in one afternoon,
+    billing by the hour until it was shut down by hand.
+
+    The handler uses the plain REST undeploy, not the SDK: we are mid-signal
+    with an event loop in an unknown state, so the one thing that must work
+    is a single HTTP call. SIGKILL still cannot be caught — that is what
+    scripts/undeploy_terminal.py is for, by hand.
+    """
+    import signal
+
+    def bail(signum, _frame):
+        print(f"\n  Interrupted (signal {signum}) — undeploying the terminal "
+              "so it does not keep billing…")
+        try:
+            from undeploy_terminal import undeploy
+            undeploy()
+        except Exception as exc:
+            print(f"  Cleanup failed: {exc}. Run "
+                  "scripts/undeploy_terminal.py by hand.")
+        raise SystemExit(130)
+
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        try:
+            signal.signal(sig, bail)
+        except (ValueError, OSError):
+            pass  # not on the main thread, or unsupported — best effort
+
+
 def main() -> None:
+    _install_signal_cleanup()
     parser = argparse.ArgumentParser(description="Fetch MT5 history via MetaApi")
     parser.add_argument("--undeploy", action="store_true",
                         help="undeploy the MetaApi cloud terminal after fetching")
