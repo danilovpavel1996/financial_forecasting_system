@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-04",
+  "feature_date": "2026-12-04",
+  "horizon": 5,
+  "model_name": "LightGBM",
+  "model_trained_on": "2026-12-04",
+  "rankings": [
+    {
+      "ticker": "USDCAD=X",
+      "mt5": "USDCAD",
+      "position": "LONG",
+      "predicted_return": 0.000363,
+      "rank": 1
+    },
+    {
+      "ticker": "EURAUD=X",
+      "mt5": "EURAUD",
+      "position": "LONG",
+      "predicted_return": 0.000254,
+      "rank": 2
+    },
+    {
+      "ticker": "EURGBP=X",
+      "mt5": "EURGBP",
+      "position": "LONG",
+      "predicted_return": -0.000394,
+      "rank": 3
+    },
+    {
+      "ticker": "EURUSD=X",
+      "mt5": "EURUSD",
+      "position": "FLAT",
+      "predicted_return": -0.000396,
+      "rank": 4
+    },
+    {
+      "ticker": "GBPUSD=X",
+      "mt5": "GBPUSD",
+      "position": "FLAT",
+      "predicted_return": -0.000414,
+      "rank": 5
+    },
+    {
+      "ticker": "GBPAUD=X",
+      "mt5": "GBPAUD",
+      "position": "FLAT",
+      "predicted_return": -0.000678,
+      "rank": 6
+    },
+    {
+      "ticker": "NZDUSD=X",
+      "mt5": "NZDUSD",
+      "position": "FLAT",
+      "predicted_return": -0.000726,
+      "rank": 7
+    },
+    {
+      "ticker": "EURJPY=X",
+      "mt5": "EURJPY",
+      "position": "FLAT",
+      "predicted_return": -0.000854,
+      "rank": 8
+    },
+    {
+      "ticker": "USDJPY=X",
+      "mt5": "USDJPY",
+      "position": "FLAT",
+      "predicted_return": -0.000983,
+      "rank": 9
+    },
+    {
+      "ticker": "AUDNZD=X",
+      "mt5": "AUDNZD",
+      "position": "FLAT",
+      "predicted_return": -0.001061,
+      "rank": 10
+    },
+    {
+      "ticker": "AUDUSD=X",
+      "mt5": "AUDUSD",
+      "position": "FLAT",
+      "predicted_return": -0.001337,
+      "rank": 11
+    },
+    {
+      "ticker": "GBPJPY=X",
+      "mt5": "GBPJPY",
+      "position": "FLAT",
+      "predicted_return": -0.001393,
+      "rank": 12
+    },
+    {
+      "ticker": "CADJPY=X",
+      "mt5": "CADJPY",
+      "position": "SHORT",
+      "predicted_return": -0.001632,
+      "rank": 13
+    },
+    {
+      "ticker": "USDCHF=X",
+      "mt5": "USDCHF",
+      "position": "SHORT",
+      "predicted_return": -0.003315,
+      "rank": 14
+    },
+    {
+      "ticker": "AUDJPY=X",
+      "mt5": "AUDJPY",
+      "position": "SHORT",
+      "predicted_return": -0.00362,
+      "rank": 15
+    }
+  ]
+}

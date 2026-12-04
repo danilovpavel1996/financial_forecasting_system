@@ -1,63 +1,63 @@
 {
-  "fetched_at": "2026-11-27T19:05:59",
+  "fetched_at": "2026-12-04T15:05:26",
   "login": 585060,
-  "balance": 2015.24,
-  "equity": 2015.2,
-  "margin": 56.13,
-  "floating_pnl": -0.21,
+  "balance": 2057.35,
+  "equity": 2055.3,
+  "margin": 55.31,
+  "floating_pnl": -2.17,
   "positions": [
-    {
-      "symbol": "AUDJPY",
-      "side": "buy",
-      "volume": 0.01,
-      "openPrice": 106.023,
-      "currentPrice": 106.019,
-      "profit": -0.04,
-      "swap": 0
-    },
-    {
-      "symbol": "EURUSD",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 1.09337,
-      "currentPrice": 1.09336,
-      "profit": -0.01,
-      "swap": 0
-    },
-    {
-      "symbol": "GBPUSD",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 1.30938,
-      "currentPrice": 1.30938,
-      "profit": -0.08,
-      "swap": 0
-    },
-    {
-      "symbol": "NZDUSD",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 0.54628,
-      "currentPrice": 0.54628,
-      "profit": -0.02,
-      "swap": 0
-    },
     {
       "symbol": "USDCAD",
       "side": "buy",
       "volume": 0.01,
       "openPrice": 1.42477,
-      "currentPrice": 1.42477,
-      "profit": -0.02,
+      "currentPrice": 1.4206,
+      "profit": -2.83,
+      "swap": 0.13
+    },
+    {
+      "symbol": "AUDJPY",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 105.729,
+      "currentPrice": 105.667,
+      "profit": 0.37,
+      "swap": 0
+    },
+    {
+      "symbol": "CADJPY",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 113.003,
+      "currentPrice": 112.969,
+      "profit": 0.19,
+      "swap": 0
+    },
+    {
+      "symbol": "EURAUD",
+      "side": "buy",
+      "volume": 0.01,
+      "openPrice": 1.64511,
+      "currentPrice": 1.64534,
+      "profit": 0.13,
+      "swap": 0
+    },
+    {
+      "symbol": "EURGBP",
+      "side": "buy",
+      "volume": 0.01,
+      "openPrice": 0.83363,
+      "currentPrice": 0.83358,
+      "profit": -0.08,
       "swap": 0
     },
     {
       "symbol": "USDCHF",
-      "side": "buy",
+      "side": "sell",
       "volume": 0.01,
-      "openPrice": 0.8363,
-      "currentPrice": 0.83628,
-      "profit": -0.04,
+      "openPrice": 0.85038,
+      "currentPrice": 0.85032,
+      "profit": 0.05,
       "swap": 0
     }
   ]
