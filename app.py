@@ -389,6 +389,24 @@ else:
         hovertemplate="<b>Week total</b><br>%{y:+,.2f} USD<extra></extra>",
         showlegend=False))
     fig.add_hline(y=0, line_width=1.4, line_color=MUTED)
+
+    # A week banks money when a trade CLOSES, so a week whose positions are
+    # still open reads as a flat zero — identical to a week that never traded.
+    # Those are opposite situations and the chart cannot show the difference,
+    # so say which is which in words on the empty weeks.
+    opened_per_week = pd.Series(
+        [pd.Timestamp(t["open_time"]) for t in rep.trades]
+    ).dt.to_period("W-FRI").value_counts() if rep.trades else pd.Series(dtype=int)
+    for lab, wk_end, total in zip(labels, show.index, net.values):
+        if abs(total) >= 0.005:
+            continue
+        n_opened = int(opened_per_week.get(wk_end.to_period("W-FRI"), 0))
+        fig.add_annotation(
+            x=lab, y=0, yshift=-16,
+            text=(f"opened {n_opened}, banked in a later week" if n_opened
+                  else "no trade"),
+            showarrow=False, font=dict(size=9, color=MUTED))
+
     base_layout(fig, 430, "Banked that week (USD)")
     fig.update_layout(barmode="relative", bargap=0.28)
     st.plotly_chart(fig, width="stretch")
