@@ -340,7 +340,7 @@ else:
             f"and **\\${p90:,.0f}**, middle around **\\${p50:,.0f}** — a "
             f"spread far "
             f"wider than the drift, which is the honest summary of how little "
-            f"20 weeks can tell us."
+            f"{len(weekly)} weeks can tell us."
         )
 
 
