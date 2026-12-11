@@ -1,63 +1,63 @@
 {
-  "fetched_at": "2026-12-04T15:05:26",
+  "fetched_at": "2026-12-11T15:05:41",
   "login": 585060,
-  "balance": 2057.35,
-  "equity": 2055.3,
-  "margin": 55.31,
-  "floating_pnl": -2.17,
+  "balance": 2084.05,
+  "equity": 2069.8,
+  "margin": 53.81,
+  "floating_pnl": -14.41,
   "positions": [
-    {
-      "symbol": "USDCAD",
-      "side": "buy",
-      "volume": 0.01,
-      "openPrice": 1.42477,
-      "currentPrice": 1.4206,
-      "profit": -2.83,
-      "swap": 0.13
-    },
-    {
-      "symbol": "AUDJPY",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 105.729,
-      "currentPrice": 105.667,
-      "profit": 0.37,
-      "swap": 0
-    },
-    {
-      "symbol": "CADJPY",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 113.003,
-      "currentPrice": 112.969,
-      "profit": 0.19,
-      "swap": 0
-    },
-    {
-      "symbol": "EURAUD",
-      "side": "buy",
-      "volume": 0.01,
-      "openPrice": 1.64511,
-      "currentPrice": 1.64534,
-      "profit": 0.13,
-      "swap": 0
-    },
-    {
-      "symbol": "EURGBP",
-      "side": "buy",
-      "volume": 0.01,
-      "openPrice": 0.83363,
-      "currentPrice": 0.83358,
-      "profit": -0.08,
-      "swap": 0
-    },
     {
       "symbol": "USDCHF",
       "side": "sell",
       "volume": 0.01,
       "openPrice": 0.85038,
-      "currentPrice": 0.85032,
-      "profit": 0.05,
+      "currentPrice": 0.86156,
+      "profit": -14.12,
+      "swap": -1.12
+    },
+    {
+      "symbol": "AUDJPY",
+      "side": "buy",
+      "volume": 0.01,
+      "openPrice": 104.973,
+      "currentPrice": 104.971,
+      "profit": -0.03,
+      "swap": 0
+    },
+    {
+      "symbol": "AUDUSD",
+      "side": "buy",
+      "volume": 0.01,
+      "openPrice": 0.65122,
+      "currentPrice": 0.65117,
+      "profit": -0.07,
+      "swap": 0
+    },
+    {
+      "symbol": "EURUSD",
+      "side": "buy",
+      "volume": 0.01,
+      "openPrice": 1.07911,
+      "currentPrice": 1.07904,
+      "profit": -0.09,
+      "swap": 0
+    },
+    {
+      "symbol": "USDCAD",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 1.43781,
+      "currentPrice": 1.43788,
+      "profit": -0.07,
+      "swap": 0
+    },
+    {
+      "symbol": "USDJPY",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 161.196,
+      "currentPrice": 161.197,
+      "profit": -0.03,
       "swap": 0
     }
   ]

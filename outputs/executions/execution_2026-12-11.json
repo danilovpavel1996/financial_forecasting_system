@@ -1,0 +1,107 @@
+{
+  "executed_at": "2026-12-11T15:05:08",
+  "signal_date": "2026-12-11",
+  "status": "OK",
+  "book_before": {
+    "USDCAD": "buy",
+    "AUDJPY": "sell",
+    "CADJPY": "sell",
+    "EURAUD": "buy",
+    "EURGBP": "buy",
+    "USDCHF": "sell"
+  },
+  "planned_closes": [
+    "AUDJPY",
+    "CADJPY",
+    "EURAUD",
+    "EURGBP",
+    "USDCAD"
+  ],
+  "planned_opens": [
+    [
+      "AUDJPY",
+      "buy"
+    ],
+    [
+      "AUDUSD",
+      "buy"
+    ],
+    [
+      "EURUSD",
+      "buy"
+    ],
+    [
+      "USDCAD",
+      "sell"
+    ],
+    [
+      "USDJPY",
+      "sell"
+    ]
+  ],
+  "order_results": [
+    {
+      "action": "close",
+      "symbol": "AUDJPY",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190878', 'positionId': '672654953', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "close",
+      "symbol": "CADJPY",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190908', 'positionId': '672655012', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "close",
+      "symbol": "EURAUD",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190919', 'positionId': '672655093', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "close",
+      "symbol": "EURGBP",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190931', 'positionId': '672655223', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "close",
+      "symbol": "USDCAD",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190952', 'positionId': '657195073', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "open",
+      "symbol": "AUDJPY",
+      "side": "buy",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190974', 'positionId': '691190974', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "open",
+      "symbol": "AUDUSD",
+      "side": "buy",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691190983', 'positionId': '691190983', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 6, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:06.500', 'tradeStartBrokerTime': '2026-12-11 17:05:06.500'}"
+    },
+    {
+      "action": "open",
+      "symbol": "EURUSD",
+      "side": "buy",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691191272', 'positionId': '691191272', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 8, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 7, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:08.500', 'tradeStartBrokerTime': '2026-12-11 17:05:07.500'}"
+    },
+    {
+      "action": "open",
+      "symbol": "USDCAD",
+      "side": "sell",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691191299', 'positionId': '691191299', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 8, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 8, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:08.500', 'tradeStartBrokerTime': '2026-12-11 17:05:08.500'}"
+    },
+    {
+      "action": "open",
+      "symbol": "USDJPY",
+      "side": "sell",
+      "result": "{'numericCode': 10009, 'stringCode': 'TRADE_RETCODE_DONE', 'message': 'Request completed', 'orderId': '691191316', 'positionId': '691191316', 'tradeExecutionTime': datetime.datetime(2026, 12, 11, 15, 5, 8, 500000, tzinfo=datetime.timezone.utc), 'tradeStartTime': datetime.datetime(2026, 12, 11, 15, 5, 8, 500000, tzinfo=datetime.timezone.utc), 'tradeExecutionBrokerTime': '2026-12-11 17:05:08.500', 'tradeStartBrokerTime': '2026-12-11 17:05:08.500'}"
+    }
+  ],
+  "book_after_verified": {
+    "USDCHF": "sell",
+    "AUDJPY": "buy",
+    "AUDUSD": "buy",
+    "EURUSD": "buy",
+    "USDCAD": "sell",
+    "USDJPY": "sell"
+  }
+}
