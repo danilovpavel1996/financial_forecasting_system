@@ -1,63 +1,63 @@
 {
-  "fetched_at": "2026-12-11T15:05:41",
+  "fetched_at": "2026-12-18T15:07:43",
   "login": 585060,
-  "balance": 2084.05,
-  "equity": 2069.8,
-  "margin": 53.81,
-  "floating_pnl": -14.41,
+  "balance": 2033.25,
+  "equity": 2030.71,
+  "margin": 55.3,
+  "floating_pnl": -2.67,
   "positions": [
-    {
-      "symbol": "USDCHF",
-      "side": "sell",
-      "volume": 0.01,
-      "openPrice": 0.85038,
-      "currentPrice": 0.86156,
-      "profit": -14.12,
-      "swap": -1.12
-    },
     {
       "symbol": "AUDJPY",
       "side": "buy",
       "volume": 0.01,
       "openPrice": 104.973,
-      "currentPrice": 104.971,
-      "profit": -0.03,
-      "swap": 0
-    },
-    {
-      "symbol": "AUDUSD",
-      "side": "buy",
-      "volume": 0.01,
-      "openPrice": 0.65122,
-      "currentPrice": 0.65117,
-      "profit": -0.07,
-      "swap": 0
+      "currentPrice": 104.431,
+      "profit": -3.1,
+      "swap": 0.27
     },
     {
       "symbol": "EURUSD",
-      "side": "buy",
+      "side": "sell",
       "volume": 0.01,
-      "openPrice": 1.07911,
-      "currentPrice": 1.07904,
-      "profit": -0.09,
+      "openPrice": 1.0675,
+      "currentPrice": 1.06742,
+      "profit": 0.06,
+      "swap": 0
+    },
+    {
+      "symbol": "GBPUSD",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 1.27713,
+      "currentPrice": 1.27702,
+      "profit": 0.09,
+      "swap": 0
+    },
+    {
+      "symbol": "NZDUSD",
+      "side": "sell",
+      "volume": 0.01,
+      "openPrice": 0.53439,
+      "currentPrice": 0.5343,
+      "profit": 0.07,
       "swap": 0
     },
     {
       "symbol": "USDCAD",
-      "side": "sell",
+      "side": "buy",
       "volume": 0.01,
-      "openPrice": 1.43781,
-      "currentPrice": 1.43788,
-      "profit": -0.07,
+      "openPrice": 1.4435,
+      "currentPrice": 1.44363,
+      "profit": 0.07,
       "swap": 0
     },
     {
-      "symbol": "USDJPY",
-      "side": "sell",
+      "symbol": "USDCHF",
+      "side": "buy",
       "volume": 0.01,
-      "openPrice": 161.196,
-      "currentPrice": 161.197,
-      "profit": -0.03,
+      "openPrice": 0.86954,
+      "currentPrice": 0.86968,
+      "profit": 0.14,
       "swap": 0
     }
   ]

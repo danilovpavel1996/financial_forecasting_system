@@ -11,9 +11,14 @@ open_time,symbol,side,volume,open_price,close_time,close_price,profit,note
 2026-12-04 15:04:48,cadjpy,sell,0.01,113.003,2026-12-11 15:05:06,112.12,5.48,swap=-0.27;commission=-0.04
 2026-12-04 15:04:51,euraud,buy,0.01,1.64511,2026-12-11 15:05:06,1.65705,7.78,swap=-0.56;commission=-0.04
 2026-12-04 15:04:53,eurgbp,buy,0.01,0.83363,2026-12-11 15:05:06,0.83485,1.58,swap=-0.54;commission=-0.04
-2026-12-04 15:04:53,usdchf,sell,0.01,0.85038,,,,still_open;swap=0.00;commission=-0.02
+2026-12-04 15:04:53,usdchf,sell,0.01,0.85038,2026-12-18 15:07:06,0.86962,-22.12,swap=-2.30;commission=-0.04
 2026-12-11 15:05:06,audjpy,buy,0.01,104.973,,,,still_open;swap=0.00;commission=-0.02
-2026-12-11 15:05:07,audusd,buy,0.01,0.65122,,,,still_open;swap=0.00;commission=-0.02
-2026-12-11 15:05:08,eurusd,buy,0.01,1.07911,,,,still_open;swap=0.00;commission=-0.02
-2026-12-11 15:05:08,usdcad,sell,0.01,1.43781,,,,still_open;swap=0.00;commission=-0.02
-2026-12-11 15:05:08,usdjpy,sell,0.01,161.196,,,,still_open;swap=0.00;commission=-0.02
+2026-12-11 15:05:07,audusd,buy,0.01,0.65122,2026-12-18 15:07:06,0.64567,-5.55,swap=0.00;commission=-0.04
+2026-12-11 15:05:08,eurusd,buy,0.01,1.07911,2026-12-18 15:07:06,1.06751,-11.6,swap=-0.47;commission=-0.04
+2026-12-11 15:05:08,usdcad,sell,0.01,1.43781,2026-12-18 15:07:06,1.44366,-4.05,swap=-0.48;commission=-0.04
+2026-12-11 15:05:08,usdjpy,sell,0.01,161.196,2026-12-18 15:07:07,161.721,-3.25,swap=-0.78;commission=-0.04
+2026-12-18 15:07:07,eurusd,sell,0.01,1.0675,,,,still_open;swap=0.00;commission=-0.02
+2026-12-18 15:07:07,gbpusd,sell,0.01,1.27713,,,,still_open;swap=0.00;commission=-0.02
+2026-12-18 15:07:09,nzdusd,sell,0.01,0.53439,,,,still_open;swap=0.00;commission=-0.02
+2026-12-18 15:07:09,usdcad,buy,0.01,1.4435,,,,still_open;swap=0.00;commission=-0.02
+2026-12-18 15:07:09,usdchf,buy,0.01,0.86954,,,,still_open;swap=0.00;commission=-0.02
