@@ -34,7 +34,8 @@ def main() -> None:
 
     rep = build_report()
     s = rep.stats
-    ic = rep.ic.drop(columns=["hit_rate", "reconstructed"])
+    # errors="ignore": with nothing scored yet the frame has no columns at all.
+    ic = rep.ic.drop(columns=["hit_rate", "reconstructed"], errors="ignore")
 
     today = datetime.date.today().isoformat()
     lines = [

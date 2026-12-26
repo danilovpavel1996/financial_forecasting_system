@@ -514,8 +514,15 @@ def build_report() -> LiveReport:
 
     stats["prices_through"] = (last_price.date().isoformat()
                                if last_price is not None else None)
+    # Guard on n_weeks like every other read of `ic` above: an empty frame has
+    # no 'date' column at all, so ic["date"] raises KeyError rather than
+    # returning nothing. That is reachable whenever no signal can be scored
+    # yet — a fresh container with no price cache, which is exactly what
+    # crashed the Railway run on 2026-12-25. With nothing scored, every signal
+    # is unscored.
+    scored = set(ic["date"]) if n_weeks else set()
     stats["unscored_signals"] = [s["date"] for s in sigs
-                                 if s["date"] not in set(ic["date"])]
+                                 if s["date"] not in scored]
     stats["floating_pnl"] = (snapshot or {}).get("floating_pnl")
     stats["balance"]      = (snapshot or {}).get("balance")
     stats["equity"]       = (snapshot or {}).get("equity")
